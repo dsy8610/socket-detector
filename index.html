@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Power Socket Detector (YOLOv5 + TFJS)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Power Socket Detector</h1>
+    <span class="subtitle">YOLOv5 + TensorFlow.js 실시간 콘센트 탐지</span>
+  </header>
+
+  <main class="main">
+    <section class="panel">
+      <h2>1. 카메라</h2>
+      <p id="status">모델 로딩 중...</p>
+      <button id="startBtn" disabled>카메라 켜기</button>
+      <div class="video-wrapper">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. 탐지 정보</h2>
+      <ul class="info-list">
+        <li><b>모델:</b> YOLOv5 custom (Socket)</li>
+        <li><b>추론 엔진:</b> TensorFlow.js (Browser)</li>
+        <li><b>환경:</b> JavaScript + HTML5</li>
+      </ul>
+      <div class="metrics">
+        <div>FPS: <span id="fps">0</span></div>
+        <div>마지막 신뢰도: <span id="last-conf">-</span></div>
+        <div>마지막 탐지 시간: <span id="last-detect-time">-</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>2025 · Power Socket Detection Demo</span>
+  </footer>
+
+  <!-- TensorFlow.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
